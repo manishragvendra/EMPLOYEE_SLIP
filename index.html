@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payslip System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Employee Payslip System</h1>
+            <p class="subtitle">Generate Employee Monthly Payslip</p>
+        </div>
+
+        <div class="form-section">
+            <form id="payslipForm">
+                <div class="form-group">
+                    <label for="empId">Employee ID:</label>
+                    <input type="text" id="empId" placeholder="EMP001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="empName">Employee Name:</label>
+                    <input type="text" id="empName" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="empDept">Department:</label>
+                    <input type="text" id="empDept" placeholder="IT" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="empDesig">Designation:</label>
+                    <input type="text" id="empDesig" placeholder="Senior Developer" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="baseSalary">Base Salary (₹):</label>
+                    <input type="number" id="baseSalary" placeholder="50000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="daysWorked">Days Worked:</label>
+                    <input type="number" id="daysWorked" placeholder="30" min="0" max="31" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="allowance">Allowance (₹):</label>
+                    <input type="number" id="allowance" placeholder="5000" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="deduction">Deduction (₹):</label>
+                    <input type="number" id="deduction" placeholder="1000" value="0">
+                </div>
+
+                <button type="submit" class="btn-generate">Generate Payslip</button>
+                <button type="reset" class="btn-reset">Clear</button>
+            </form>
+        </div>
+
+        <div id="payslipOutput" class="payslip-output hidden">
+            <div class="payslip-header">
+                <h2>PAYSLIP</h2>
+                <p>Month: <span id="monthYear"></span></p>
+            </div>
+
+            <div class="payslip-body">
+                <div class="emp-details">
+                    <h3>Employee Details</h3>
+                    <table>
+                        <tr>
+                            <td>Employee ID:</td>
+                            <td><span id="outEmpId"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Name:</td>
+                            <td><span id="outEmpName"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Department:</td>
+                            <td><span id="outEmpDept"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Designation:</td>
+                            <td><span id="outEmpDesig"></span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="salary-details">
+                    <h3>Salary Details</h3>
+                    <table>
+                        <tr>
+                            <td>Base Salary:</td>
+                            <td class="amount">₹<span id="outBaseSalary"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Days Worked:</td>
+                            <td><span id="outDaysWorked"></span>/30</td>
+                        </tr>
+                        <tr>
+                            <td>Daily Rate:</td>
+                            <td class="amount">₹<span id="outDailyRate"></span></td>
+                        </tr>
+                        <tr class="highlight">
+                            <td>Gross Salary:</td>
+                            <td class="amount">₹<span id="outGrossSalary"></span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="earnings-deductions">
+                    <div class="earnings">
+                        <h3>Earnings</h3>
+                        <table>
+                            <tr>
+                                <td>Basic Salary:</td>
+                                <td class="amount">₹<span id="outBasic"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Allowance:</td>
+                                <td class="amount">₹<span id="outAllowance"></span></td>
+                            </tr>
+                            <tr class="total">
+                                <td>Total Earnings:</td>
+                                <td class="amount">₹<span id="outTotalEarnings"></span></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="deductions">
+                        <h3>Deductions</h3>
+                        <table>
+                            <tr>
+                                <td>Standard Deduction:</td>
+                                <td class="amount">₹<span id="outDeduction"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Tax (10%):</td>
+                                <td class="amount">₹<span id="outTax"></span></td>
+                            </tr>
+                            <tr class="total">
+                                <td>Total Deductions:</td>
+                                <td class="amount">₹<span id="outTotalDeductions"></span></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="net-salary">
+                    <h2>Net Salary: ₹<span id="outNetSalary"></span></h2>
+                </div>
+            </div>
+
+            <div class="payslip-footer">
+                <p>This is a computer-generated document. No signature required.</p>
+                <button type="button" class="btn-print" onclick="window.print()">Print Payslip</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
