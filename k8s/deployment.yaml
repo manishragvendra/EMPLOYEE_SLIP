@@ -15,29 +15,7 @@ spec:
         app: employee-slip-app
     spec:
       containers:
-      - name: employee-slip-app
-        image: IMAGE_PLACEHOLDER
-        ports:
-       ### Correct deployment.yaml format
-Use this exact structure:
-
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: employee-slip-app
-  labels:
-    app: employee-slip-app
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: employee-slip-app
-  template:
-    metadata:
-      labels:
-        app: employee-slip-app
-    spec:
-      containers:
-      - name: employee-slip-app
-        image: IMAGE_PLACE - containerPort: 80
+        - name: employee-slip-app
+          image: IMAGE_PLACEHOLDER
+          ports:
+            - containerPort: 80
