@@ -2,8 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: employee-slip-app
-  labels:
-    app: employee-slip-app
 spec:
   replicas: 1
   selector:
@@ -15,7 +13,8 @@ spec:
         app: employee-slip-app
     spec:
       containers:
-        - name: employee-slip-app
-          image: IMAGE_PLACEHOLDER
-          ports:
-            - containerPort: 80
+      - name: employee-slip-app
+        image: employee-slip-app:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
