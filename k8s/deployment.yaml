@@ -1,29 +1,43 @@
-  apiVersion: apps/v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: payslip-app
+  name: employee-slip-app
   labels:
-    app: payslip-app
+    app: employee-slip-app
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
-      app: payslip-app
+      app: employee-slip-app
   template:
     metadata:
       labels:
-        app: payslip-app
+        app: employee-slip-app
     spec:
       containers:
-      - name: payslip-app
+      - name: employee-slip-app
         image: IMAGE_PLACEHOLDER
-        imagePullPolicy: Always
         ports:
-        - containerPort: 80
-        resources:
-          requests:
-            memory: "64Mi"
-            cpu: "250m"
-          limits:
-            memory: "128Mi"
-            cpu: "500m"
+       ### Correct deployment.yaml format
+Use this exact structure:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: employee-slip-app
+  labels:
+    app: employee-slip-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: employee-slip-app
+  template:
+    metadata:
+      labels:
+        app: employee-slip-app
+    spec:
+      containers:
+      - name: employee-slip-app
+        image: IMAGE_PLACE - containerPort: 80
